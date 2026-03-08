@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./index.css" />
+    <title>Frontend Mentor | Bookmark landing page</title>
+
+    <style></style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img class="logo"
+          src="./images/logo-bookmark.svg"
+          alt="Bookmark logo"
+        />
+        <nav>
+          <ul>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+          <button>Login</button>
+        </nav>
+        <img
+          src="./images/icon-hamburger.svg"
+          alt="Hamburger menu icon"
+          class="hamburg"
+          style="height: 30%"
+        />
+      </div>
+      <div class="simple">
+        <div class="simple-left">
+          <div class="left-content">
+            <h1>A Simple Bookmark Manager</h1>
+            <p>
+              A clean and simple interface to organize your favourite websites.
+              Open a new browser tab and see your sites load instantly. Try it
+              for free.
+            </p>
+            <div class="buttons-div">
+              <button style="background-color: blue; color: white">
+                Get it on Chrome
+              </button>
+              <button
+                style="background-color: rgb(248, 248, 248); color: black"
+              >
+                Get it on Firefox
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="right-simple">
+          <img src="./images/illustration-hero.svg" class="hero" />
+          <div class="hero-purple-div"></div>
+        </div>
+      </div>
+   
+      <section class="feature-div">
+  <div class="feature-header">
+    <h2>Features</h2>
+    <p>
+      Our aim is to make it quick and easy for you to access your
+      favourite websites. Your bookmarks sync between your devices so you can access them on go
+    </p>
+  </div>
+  <nav class="feature-nav">
+    <ul id="featureTabs"></ul>
+  </nav>
+  <div class="feature-output" id="featureOutput"></div>
+</section>
+
+      <div class="extension">
+        <div class="extension-header">
+          <h2>Download the extension</h2>
+          <p>
+            We’ve got more browsers in the pipeline. Please do let us know if
+            you’ve got a favourite you’d like us to prioritize.
+          </p>
+        </div>
+        <div class="extension-type-div" id="extensionContainer"></div>
+      </div>
+
+      <div class="questions">
+        <h2>Frequently Asked Questions</h2>
+        <p >
+          Here are some of our FAQs. If you have any other questions you’d like
+          answered please feel free to email us.
+        </p>
+          <div id="faqContainer" style="padding: 2% 0;"></div>
+          <button >More Info</button>
+      </div>
+
+      <div class="contact-form"> 
+        <p style="letter-spacing: 5px; color: white; ">  35,000+ already joined</p>
+        <h1 style=""> Stay up-to-date with what we’re doing</h1>
+        <div class="email-div">
+          <input  type="email" name="email" placeholder="Enter your email Address" required/>
+          <button style="background-color: rgb(231, 84, 84);">Contact Us</button>
+        </div>
+      </div>
+
+      <div class="bookmark-footer">
+        <div class="left-footer">
+          <img src="images/logo-bookmark.svg" />
+          <nav style="width: 100%;">
+            <ul  >
+              <li><a href="#">Features</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="right-footer">
+          <img src="./images/icon-facebook.svg" />
+          <img src="./images/icon-twitter.svg" />
+        </div>
+      </div>
+
+    <script>
+      const extensions = [
+        {
+          name: "Chrome",
+          version: 62,
+          image: "./images/logo-chrome.svg",
+        },
+        {
+          name: "Firefox",
+          version: 55,
+          image: "./images/logo-firefox.svg",
+        },
+        {
+          name: "Opera",
+          version: 46,
+          image: "./images/logo-opera.svg",
+        },
+      ];
+
+      const container = document.getElementById("extensionContainer");
+
+      container.innerHTML = extensions
+  .map(
+    (ext) => `
+    <div class="type">
+      <img src="${ext.image}" alt="${ext.name} logo" class="logo" />
+      <h3>Add to ${ext.name}</h3>
+      <p>Minimum version ${ext.version}</p>
+
+      <div class="divider"></div>
+
+      <button class="install-btn">Add & Install Extension</button>
+    </div>
+  `
+  )
+  .join("");
+    </script>
+
+    <!-- script for features -->
+<script>
+  const features = [
+    {
+      title: "Simple Bookmarking",
+      heading: "Bookmark in one click",
+      description:
+        "Organize your bookmarks however you like. Our simple drag-and-drop interface gives you complete control over how you manage your favourite sites.",
+      image: "./images/illustration-features-tab-1.svg",
+    },
+    {
+      title: "Speedy Searching",
+      heading: "Intelligent search",
+      description:
+        "Our powerful search feature will help you find saved sites in no time at all. No need to trawl through all of your bookmarks.",
+      image: "./images/illustration-features-tab-2.svg",
+    },
+    {
+      title: "Easy Sharing",
+      heading: "Share your bookmarks",
+      description:
+        "Easily share your bookmarks and collections with others. Create a shareable link that you can send at the click of a button.",
+      image: "./images/illustration-features-tab-3.svg",
+    },
+  ];
+
+  const tabsContainer = document.getElementById("featureTabs");
+  const outputContainer = document.getElementById("featureOutput");
+
+  let activeIndex = 0;
+
+  function renderTabs() {
+    tabsContainer.innerHTML = features
+      .map(
+        (feature, index) => `
+        <li class="${index === activeIndex ? "active" : ""}" 
+            onclick="setActive(${index})">
+          ${feature.title}
+        </li>
+        <div class="small-screen-line"> </div>
+      `
+      )
+      .join("");
+  }
+
+
+  function renderOutput() {
+    const feature = features[activeIndex];
+
+    outputContainer.innerHTML = `
+      <div class="output-left">
+        <img src="${feature.image}" alt="${feature.title}" />
+?      </div>
+      <div class="output-right">
+        <h2>${feature.heading}</h2>
+        <p>${feature.description}</p>
+        <button class="info-btn">More Info</button>
+      </div>
+    `;
+  }
+  function setActive(index) {
+    activeIndex = index;
+    renderTabs();
+    renderOutput();
+  }
+  // Initial render (first tab active by default)
+  renderTabs();
+  renderOutput();
+</script>
+
+
+<!-- script for questions -->
+    <script>
+      const faqs = [
+        {
+          question: "How do I install the extension?",
+          answer:
+            "Click the install button for your browser and follow the instructions provided.",
+        },
+        {
+          question: "Is there a mobile app?",
+          answer:
+            "Currently we do not offer a mobile app, but it's in our future roadmap.",
+        },
+        {
+          question: "What about other browsers?",
+          answer:
+            "We are continuously working on expanding support to more browsers.",
+        },
+        {
+          question: "How can I request a new feature?",
+          answer:
+            "You can contact us via email and suggest any features you'd like to see.",
+        },
+      ];
+
+      const faqContainer = document.getElementById("faqContainer");
+
+      faqContainer.innerHTML = faqs
+        .map(
+          (faq, index) => `
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>${faq.question}</span>
+        <span>+</span>
+      </div>
+      <div class="faq-answer">
+        ${faq.answer}
+      </div>
+    </div>
+  `,
+        )
+        .join("");
+
+      const faqItems = document.querySelectorAll(".faq-item");
+
+      faqItems.forEach((item) => {
+        item.addEventListener("click", function (e) {
+          e.stopPropagation();
+
+          // Close all other items
+          faqItems.forEach((i) => {
+            if (i !== item) i.classList.remove("active");
+          });
+
+          // Toggle current one
+          item.classList.toggle("active");
+        });
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", () => {
+        faqItems.forEach((item) => item.classList.remove("active"));
+      });
+    </script>
+  </body>
+</html>

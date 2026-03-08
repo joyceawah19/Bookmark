@@ -1,0 +1,535 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+      padding: 4% 6%;
+}
+.logo{
+    height: 10%;
+     width: 10%
+}
+nav,nav ul {
+  list-style: none;   /* remove dots */
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+p{
+    /* font-size: 1.4rem; */
+    color: rgb(156, 151, 151);
+    padding: 20px 0px;
+}
+button {
+  border: none;
+   color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: blue;
+  font-weight: 800;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+}
+nav a {
+  text-decoration: none;
+  color: black;
+}
+nav button {
+  background-color: rgb(218, 83, 83); 
+}
+.hamburg {
+  display: none;
+  height: 25px;
+  cursor: pointer;
+}
+.simple{
+    display: flex;
+   padding: 0px 40px;
+  padding: 2% 0 2% 10%;
+}
+.simple-left{
+    padding: 10px 0px;
+    height: 100%;
+    padding: 70px 0px;
+    flex: 1;                    /* Each takes 50% */
+    display: flex;
+    justify-content: start;
+    flex-direction: column;
+}
+.left-content{
+    width: 90%;
+    height: 60%;
+    display: flex;
+    flex-direction: column;
+     gap: 20px;
+}
+h1{
+    font-size: 2.5rem;
+}
+.buttons-div{
+  width: 100%;
+  display: flex;
+  gap: 25px;
+}
+.hero{
+    width: 100%;
+    height: auto;
+    top: 0;
+    z-index: 1;
+}
+.right-simple{
+    position: relative;
+      flex: 1;                    /* Each takes 50% */
+}
+.hero-purple-div{
+    width: 80%;
+    height: 70%;
+    border-radius: 80px 0px 0px 150px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: -1;
+}
+.feature-div{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 0px;
+}
+/* Desktop */
+.feature-purple-div {
+  position: absolute;
+  top: 0;
+  left: 0;               /* left side */
+  width: 80%;
+  height: 70%;
+  border-radius: 150px 0 0 80px; /* flipped radius */
+  background-color: rgb(89, 80, 177);
+  z-index: -1;           /* behind content */
+}
+
+/* Make feature-div relative to contain the absolute div */
+/* .feature-div {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 0;
+} */
+.feature-header{
+  width: 43%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+ text-align: center;
+}
+.feature-nav li a{
+     text-decoration: none;
+    font-size: 1.4rem;
+    color: rgb(255, 255, 255);
+}
+.feature-nav li {
+  width: fit-content;
+  border-bottom: 3px solid  rgb(156, 151, 151);
+}
+.feature-nav li.active {
+  border-bottom: 3px solid red;
+  font-weight: bold;
+}
+.feature-nav{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0px;
+  gap: 25px;
+   cursor: pointer;
+}
+.small-screen{
+    display: none;
+}
+.output-left {
+  position: relative;   /* <-- add this */
+  width: 400px;         /* keep image width */
+  height: auto;
+}
+.feature-output {
+    display: flex;
+   justify-content: center;
+   align-items: center;
+    gap: 10%;
+  }
+  .output-right{
+  }
+.bookmark-footer{
+    background-color: rgb(17, 17, 83);
+    display: flex; 
+    justify-content: space-between;
+    width: 100%;
+    padding: 0px 10%;
+}
+.left-footer{
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    padding: 20px 0px;
+    width: 50%;
+}
+.left-footer img{
+  background-color: white;
+}
+.right-footer{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 35px;
+    padding: 20px 0px;
+    width: 100%;
+}
+.bookmark-footer li a {
+  color: rgb(255, 255, 255);       /* make text white */
+  text-decoration: none;
+  /* font-size: 20px; */
+}
+.bookmark-footer ul{
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bookmark-footer li a:hover {
+  color: rgb(0, 255, 42);         /* optional hover effect */
+}
+.output-left img {
+  width: 80%;
+}
+.output-right {
+  max-width: 400px;
+  padding-top: 20px;
+}
+
+.info-btn {
+  background: #5368df;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.extension{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4% 10%;
+}
+.extension-header{
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.extension-type-div{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding:30px 0px;
+}
+/* staircase effect */
+.type:nth-child(1){
+  margin-top:0px;
+  margin-bottom: 60px;
+}
+
+.type:nth-child(2){
+  margin-top:20px;
+  margin-bottom: 20px;
+}
+.type:nth-child(3){
+  margin-top:80px;
+}
+.divider{
+  width: 100%;
+  border-top: 4px dotted #d6d6d6;
+  margin: 16px 0;
+}
+.type{
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 0px;
+    border-radius: 10px;
+    /* border: 1px solid rgb(49, 23, 182); */
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.1);
+}
+.type button{
+  margin-top: 20px;
+  width: 80%;
+}
+.type img{
+  height: 100px;
+  width: 80px;
+  padding-bottom: 20px;
+}
+.questions{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 10%;
+    padding-bottom: 10%;
+}
+.questions p{
+    width: 39%;
+    padding: 10px 0px;
+    margin-bottom: 20px;
+}
+.questions button{
+    margin-top: 40px;
+}
+.faq-item {
+  border-bottom: 1px solid #ddd;
+  padding: 14px 0;
+  cursor: pointer;
+  border-top: 1px solid #ddd;
+
+}
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  color: #555;
+  margin-top: 10px;
+}
+.faq-item.active .faq-answer {
+  max-height: 200px; /* enough height for answer */
+}
+.contact-form{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 10%;
+    background-color: blue;
+    color: white;
+}
+.contact-form h1{
+    width: 50%;
+    padding: 10px;
+}
+input[type="email"] {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  width: 30%; 
+  border-radius: 6px;
+}
+.email-div{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* 📱 Small screens */
+@media (max-width: 768px) {
+.header {
+      padding: 8% 10%;
+}
+ .header nav {
+    display: none;   /* hide nav completely */
+  }
+  .logo{
+    height: 40%;
+     width: 40%
+}
+  .hamburg {
+    display: block;  /* show hamburger */
+  }
+  .simple{
+    display: flex;
+    flex-direction: column-reverse;
+}
+.simple-left{
+    width: 100%;
+    padding: 70px 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.buttons-div{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  /* padding: 10px 0px; */
+}
+.hero-purple-div{
+    width: 80%;
+    height: 90%;
+    border-radius: 80px 0px 0px 150px;
+    background-color: rgb(89, 80, 177);
+    position: absolute;
+    bottom: 100px;
+    right: 0;
+    z-index: -1;
+}
+.left-content{
+    width: 90%;
+    height: 60%;
+    justify-content: center;
+    text-align: center;
+     gap: 20px;
+}
+h1{
+    font-size: 1.8rem;
+}
+.extension-header{
+  width: 100%;
+}
+.extension-type-div{
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+}
+.type:nth-child(1){
+  margin-top:0px;
+  margin-bottom: 0cqb;
+}
+
+.type:nth-child(2){
+  margin-top:00px;
+  margin-bottom: 00px;
+}
+.type:nth-child(3){
+  margin-top:00px;
+}
+.type{
+    width: 90%;
+}
+ .feature-output {
+    flex-direction: column;
+    text-align: center;
+  }
+  .contact-form h1{
+    width: 100%;
+    padding: 10px;
+}
+.email-div{
+    flex-direction: column;
+    justify-content: center;
+}
+input[type="email"] {
+  padding: 20px;
+  width: 100%; 
+}
+.info-btn{
+    display: none;
+}
+.feature-div{
+  gap: 30px;
+}
+.feature-header{
+  width: 90%;
+}
+.feature-nav{
+  padding: 2px 0px;
+}
+.feature-nav ul{
+ width: 100%;
+ gap: 0;
+ flex-direction: column;  
+ justify-content: center;
+ cursor: pointer;
+ padding: 0% 10%;
+}
+.feature-nav li {
+  padding: 12px 0;
+  width: fit-content;
+  display: flex;
+  margin-top: 30px;
+  justify-content: center;
+}
+.small-screen-line{
+    width: 100%;
+    height: 2px;
+    margin-top: 0px;
+    background-color: rgb(156, 151, 151);
+}
+.questions{
+        padding-bottom: 20%;
+}
+.questions p{
+    width: 100%;
+}
+.bookmark-footer{
+  flex-direction: column;
+  align-items: center;
+}
+
+.left-footer{
+  flex-direction: column;
+  width: 100%;
+  gap: 30px;
+  align-items: center;
+}
+
+.left-footer ul{
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  gap: 20px;
+}
+
+.right-footer{
+  width: 100%;
+  justify-content: center;
+}
+
+/* .bookmark-footer li  {
+  display: flex;
+  flex-direction: column;
+} */
+}
+
+
+/* 📱 Small screens */
+@media (max-width: 1024px) {
+.hero-purple-div{
+    width: 80%;
+    height: 50%;
+    bottom: 30px;
+    right: 0;
+}
+}
